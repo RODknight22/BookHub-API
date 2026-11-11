@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/auth/profile
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": \"289438402834\"\r
+
+    }"
+order: 5566
