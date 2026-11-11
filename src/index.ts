@@ -1,17 +1,12 @@
-interface User {
-  name: string;
-  email: string;
-  age: number;
-}
+import express from 'express';
+import authRoutes from './routes/authRoutes.js';
 
-function isAdult(user: User): boolean {
-  return user.age >= 18;
-}
+const app = express();
+const PORT = 3000;
 
-const userTest: User = {
-  name: "Carlos",
-  email: "carlos@example.com",
-  age: 20
-};
+app.use(express.json());
+app.use('/auth', authRoutes);
 
-console.log(`¿El usuario es mayor de edad?: ${isAdult(userTest)}`);
+app.listen(PORT, () => {
+  console.log(`Servidor ejecutandose en http://localhost:${PORT}`);
+});
