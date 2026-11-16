@@ -14,7 +14,7 @@ const userSchema = new Schema<IUser>(
         usuario: { type: String, required: true },
         email: { type: String, required: true },
         password: { type: String, required: true},
-        preferences: [{ type: String}],
+        preferencias: [{ type: String}],
     },
     { timestamps: true }
 );
