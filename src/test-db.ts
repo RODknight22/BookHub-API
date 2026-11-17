@@ -22,7 +22,7 @@ const probarDB = async () => {
 
         const nuevoProducto = await ProductoModel.create({
             user: 'Rodrigo',
-            price: 150,
+            price: 200,
             preferen: 'Tecnología'
         });
         console.log('Producto guardado:', nuevoProducto);
