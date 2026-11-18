@@ -1,2 +1,3 @@
 # Ignorar archivos de entorno o credenciales
 .env
+node_modules/
