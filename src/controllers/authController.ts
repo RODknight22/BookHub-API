@@ -85,12 +85,12 @@ export const login = async (req: Request, res: Response) => {
 
 export const profile = async (req: Request, res: Response) => {
     try {
-        const { id } = req.query;
+        const id = req.user?.id;
 
-        if (!id || typeof id !== "string") {
+        if (!id) {
             return res
-                .status(400)
-                .json({ error: "El id del usuario es requerido en los query params." });
+                .status(401)
+                .json({ error: "Usuario no autenticado." });
         }
 
         const usuarioEncontrado = await User.findById(id);
