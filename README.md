@@ -17,7 +17,7 @@ Avanzo por módulos. Así voy:
 - [x] **Módulo 1:** fundamentos de HTTP y configuración de TypeScript
 - [x] **Módulo 2:** servidor Express con rutas, controladores y modelos separados
 - [x] **Módulo 3:** MongoDB con Mongoose
-- [ ] **Módulo 4:** contraseñas con bcrypt, login con JWT y middleware que protege rutas
+- [x] **Módulo 4:** contraseñas con bcrypt, login con JWT y middleware que protege rutas
 - [ ] **Módulo 5:** validación con Zod y CRUD de libros
 - [ ] **Módulo 6:** importar desde Google Books, recomendaciones, logs con Winston y métricas
 > **Importante:** por ahora los usuarios se guardan **en memoria**. Si apagas el servidor, desaparecen. Y las contraseñas todavía **no** están cifradas, así que no uses contraseñas reales mientras pruebas.
