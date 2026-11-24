@@ -18,9 +18,9 @@ Avanzo por módulos. Así voy:
 - [x] **Módulo 2:** servidor Express con rutas, controladores y modelos separados
 - [x] **Módulo 3:** MongoDB con Mongoose
 - [x] **Módulo 4:** contraseñas con bcrypt, login con JWT y middleware que protege rutas
-- [ ] **Módulo 5:** validación con Zod y CRUD de libros
+- [x] **Módulo 5:** validación con Zod y CRUD de libros
 - [ ] **Módulo 6:** importar desde Google Books, recomendaciones, logs con Winston y métricas
-> **Importante:** por ahora los usuarios se guardan **en memoria**. Si apagas el servidor, desaparecen. Y las contraseñas todavía **no** están cifradas, así que no uses contraseñas reales mientras pruebas.
+> Los usuarios y los libros se guardan en MongoDB. Las contraseñas se cifran con bcrypt y las rutas protegidas requieren un token JWT.
  
 ---
  
@@ -61,6 +61,7 @@ En la raíz del proyecto, crea un archivo llamado `.env` con esta línea:
  
 ```env
 MONGODB_URI=mongodb+srv://TU_USUARIO:TU_CONTRASEÑA@TU_CLUSTER.mongodb.net/capacitacion
+JWT_SECRET=una_clave_secreta_larga_y_segura
 ```
  
 Sustituye los valores en mayúsculas por los de tu cluster de MongoDB Atlas. El texto exacto lo encuentras en Atlas, en el botón **Connect → Drivers**.
@@ -99,7 +100,12 @@ Todas las rutas empiezan por `http://localhost:3000`.
 |---|---|---|---|
 | `POST` | `/auth/signup` | Registra un usuario nuevo | Body JSON con `usuario`, `email` y `password` |
 | `POST` | `/auth/login` | Comprueba email y contraseña | Body JSON con `email` y `password` |
-| `GET` | `/auth/profile` | Devuelve los datos de un usuario | El id en la URL: `/auth/profile?id=EL_ID` |
+| `GET` | `/auth/profile` | Devuelve los datos del usuario autenticado | Header `Authorization: Bearer TU_TOKEN` |
+| `POST` | `/books` | Crea un libro para el usuario autenticado | Header con el token y body JSON |
+| `GET` | `/books` | Lista los libros del usuario autenticado | Header con el token |
+| `GET` | `/books/:id` | Consulta uno de los libros del usuario | Header con el token |
+| `PUT` | `/books/:id` | Actualiza uno de los libros del usuario | Header con el token y body JSON |
+| `DELETE` | `/books/:id` | Elimina uno de los libros del usuario | Header con el token |
  
 **Ejemplo de registro:**
  
@@ -111,6 +117,19 @@ Todas las rutas empiezan por `http://localhost:3000`.
 }
 ```
  
+**Ejemplo de libro:**
+
+```json
+{
+  "title": "Cien años de soledad",
+  "author": "Gabriel García Márquez",
+  "genero": "Realismo mágico",
+  "status": "pending"
+}
+```
+
+Los estados permitidos son `pending`, `reading` y `completed`. En la creación y la actualización, Zod valida los datos antes de que lleguen al controlador.
+
 **Respuestas posibles:**
  
 - `201`: usuario creado.
@@ -118,7 +137,11 @@ Todas las rutas empiezan por `http://localhost:3000`.
 - `400`: falta algún campo.
 - `401`: email o contraseña incorrectos.
 - `404`: no existe un usuario con ese id.
-> Cuando termine el Módulo 4, el login devolverá un **token** y el perfil se pedirá con ese token en lugar del id.
+Las rutas `/books` y `/auth/profile` requieren el token generado al iniciar sesión. El token debe enviarse en el encabezado `Authorization`:
+
+```http
+Authorization: Bearer TU_TOKEN
+```
  
 ---
  
@@ -140,9 +163,17 @@ capacitacion/
 │   ├── config/
 │   │   └── db.ts             # Conexión a MongoDB
 │   ├── routes/
-│   │   └── authRoutes.ts     # Qué URL va a qué función
+│   │   ├── authRoutes.ts     # Rutas de autenticación
+│   │   └── bookRoutes.ts     # Rutas CRUD de libros
 │   ├── controllers/
-│   │   └── authController.ts # Lo que pasa cuando llega cada petición
+│   │   ├── authController.ts # Lógica de autenticación
+│   │   └── bookController.ts # Lógica de libros
+│   ├── middlewares/
+│   │   ├── authMiddleware.ts # Verifica el token JWT
+│   │   ├── validateSchema.ts # Valida datos con Zod
+│   │   └── errorHandler.ts   # Gestiona errores globales
+│   ├── schemas/
+│   │   └── bookShema.ts      # Esquemas de creación y actualización
 │   ├── models/
 │   │   ├── User.ts           # Forma de un usuario en la base de datos
 │   │   └── Book.ts           # Forma de un libro en la base de datos
@@ -169,8 +200,11 @@ La idea de separar en carpetas es que cada archivo haga una sola cosa:
 | Mongoose | Hablar con MongoDB usando modelos |
 | dotenv | Leer las variables del archivo `.env` |
 | tsx | Ejecutar archivos `.ts` directamente, sin compilar antes |
+| bcrypt | Cifrar contraseñas |
+| jsonwebtoken | Crear y verificar tokens JWT |
+| Zod | Validar los datos de entrada |
  
-Más adelante sumaré **bcrypt**, **jsonwebtoken**, **Zod** y **Winston**.
+Más adelante sumaré la integración con Google Books, recomendaciones, logs con Winston y métricas.
  
 ---
  
