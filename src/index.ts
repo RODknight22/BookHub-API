@@ -1,13 +1,18 @@
 import 'dotenv/config';
 import express from 'express';
 import authRoutes from './routes/authRoutes.js';
+import bookRoutes from './routes/bookRoutes.js'
 import { connectDB } from './config/db.js';
+import { errorHandler } from './middlewares/errorHandler.js';
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
+
 app.use('/auth', authRoutes);
+app.use('books', bookRoutes);
+app.use(errorHandler);
 
 const startServer = async (): Promise<void> => {
   await connectDB();
