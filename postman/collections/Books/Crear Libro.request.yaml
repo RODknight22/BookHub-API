@@ -1,0 +1,22 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/books
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Cien años de soledad\",\r
+
+    \  \"author\": \"Gabriel García Márquez\",\r
+
+    \  \"genero\": \"Fantasia\",\r
+
+    \  \"status\": \"pending\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_06ba}}"
+order: 2000
