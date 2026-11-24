@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/books/6b05c044980d207bde86f77e
+method: PUT
+body:
+  type: json
+  content: "{\r\n  \"status\": \"completed\"\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{vault:json_web_token_183l}}"
+order: 4000

@@ -1,10 +1,10 @@
-import { Schema, model, Document } from 'mongoose';
+import { Schema, Types, model } from 'mongoose';
 
-export interface IBook extends Document {
+export interface IBook {
     title: string;
     author: string;
     genero: string;
-    userId: Schema.Types.ObjectId;
+    userId: Types.ObjectId;
     status: 'pending' | 'reading' | 'completed';
 }
 
