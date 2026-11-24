@@ -2,15 +2,17 @@ $kind: http-request
 description: ""
 url: http://localhost:3000/auth/signup
 method: POST
+headers:
+  bearertoken: 6aff33cb7ead1c8c95b6613c
 body:
   type: json
   content: "{\r
 
-    \  \"usuario\": \"Pepe\",\r
+    \  \"usuario\": \"Prueba2\",\r
 
-    \  \"email\": \"prueba@correo.com\",\r
+    \  \"email\": \"prueba2@correo.com\",\r
 
-    \  \"password\": \"123\"\r
+    \  \"password\": \"2345\"\r
 
     }"
 order: 4000

@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/books
+method: GET
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_06ba}}"
+order: 3000
