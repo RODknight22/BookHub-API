@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/books/recommendations
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_075z}}"
+order: 7000

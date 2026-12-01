@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: http://localhost:3000/books/6b05c044980d207bde86f77e
+url: "{{baseUrl}}/books/{{bookId}}"
 method: PUT
 body:
   type: json
@@ -8,5 +8,5 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{vault:json_web_token_183l}}"
-order: 4000
+    token: "{{token}}"
+order: 5000

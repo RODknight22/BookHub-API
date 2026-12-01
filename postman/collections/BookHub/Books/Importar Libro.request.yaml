@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/books/import"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"[TITULO_A_IMPORTAR]\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 9000
