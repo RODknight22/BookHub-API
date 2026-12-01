@@ -1,26 +1,21 @@
-# capacitacion
- 
-Este repositorio es mi camino para aprender backend con **Node.js, TypeScript, Express y MongoDB**.
- 
-Estoy construyendo dos proyectos, uno encima del otro:
- 
-1. **Auth API**: registro, inicio de sesión y perfil de usuario, con contraseñas protegidas y tokens JWT.
-2. **BookHub**: una API para llevar tu propia colección de libros, que importa títulos desde Google Books y recomienda lecturas.
-Todavía estoy aprendiendo, así que el proyecto está a medias. Más abajo cuento qué funciona ya y qué falta.
- 
----
- 
-## ¿En qué punto está?
- 
-Avanzo por módulos. Así voy:
- 
-- [x] **Módulo 1:** fundamentos de HTTP y configuración de TypeScript
-- [x] **Módulo 2:** servidor Express con rutas, controladores y modelos separados
-- [x] **Módulo 3:** MongoDB con Mongoose
-- [x] **Módulo 4:** contraseñas con bcrypt, login con JWT y middleware que protege rutas
-- [x] **Módulo 5:** validación con Zod y CRUD de libros
-- [ ] **Módulo 6:** importar desde Google Books, recomendaciones, logs con Winston y métricas
-> Los usuarios y los libros se guardan en MongoDB. Las contraseñas se cifran con bcrypt y las rutas protegidas requieren un token JWT.
+# Capacitacion Backend — BookHub API
+
+API backend de práctica desarrollada con **Node.js, TypeScript, Express y MongoDB**. Incluye autenticación de usuarios y gestión de una biblioteca personal de libros.
+
+## Estado actual
+
+Según el código del repositorio, la funcionalidad principal está implementada:
+
+- [x] Registro, inicio de sesión y perfil de usuario.
+- [x] Hash de contraseñas con bcrypt y autenticación con JWT.
+- [x] CRUD de libros asociados al usuario autenticado.
+- [x] Validación de creación y actualización de libros con Zod.
+- [x] Importación de libros y recomendaciones mediante Google Books.
+- [x] Registro de peticiones HTTP con Winston en consola y en `app.log` (incluye método, ruta, estado y duración).
+
+**Pendiente para dar por cerrado el proyecto:** no hay pruebas automatizadas configuradas. El script `npm test` en `package.json` es todavía el marcador predeterminado de npm y termina con error; sí existe el chequeo de tipos `npm run typecheck`.
+
+Los usuarios y libros se guardan en MongoDB. El token JWT expira después de una hora. Todas las rutas de libros y el perfil requieren autenticación.
  
 ---
  
@@ -29,7 +24,7 @@ Avanzo por módulos. Así voy:
 - **Node.js** 20 o más reciente. Para comprobarlo, escribe `node -v` en la terminal.
 - **Git**, para clonar el repositorio.
 - **Postman**, si quieres probar los endpoints con las peticiones que ya preparé.
-- Una cuenta gratuita en **MongoDB Atlas**, solo si vas a probar la conexión a la base de datos.
+- Una instancia de **MongoDB** (por ejemplo, una cuenta gratuita en MongoDB Atlas). La aplicación necesita conectarse a la base de datos para iniciar.
 ---
  
 ## Cómo ponerlo en marcha
@@ -39,12 +34,6 @@ Avanzo por módulos. Así voy:
 ```bash
 git clone https://github.com/RODknight22/capacitacion.git
 cd capacitacion
-```
- 
-El trabajo más reciente está en la rama `rodrigo`, así que cámbiate a ella:
- 
-```bash
-git checkout rodrigo
 ```
  
 ### 2. Instala las dependencias
@@ -64,17 +53,18 @@ MONGODB_URI=mongodb+srv://TU_USUARIO:TU_CONTRASEÑA@TU_CLUSTER.mongodb.net/capac
 JWT_SECRET=una_clave_secreta_larga_y_segura
 ```
  
-Sustituye los valores en mayúsculas por los de tu cluster de MongoDB Atlas. El texto exacto lo encuentras en Atlas, en el botón **Connect → Drivers**.
+Sustituye los valores de ejemplo por tu URI de MongoDB y una clave JWT larga y privada. En Atlas, la URI está en **Connect → Drivers**.
  
 > Este archivo guarda tus credenciales, por eso está en el `.gitignore` y **nunca** se sube a GitHub. Cada quien crea el suyo.
  
-### 4. Arranca el servidor
+### 4. Comprueba los tipos y arranca el servidor
  
 ```bash
+npm run typecheck
 npx tsx src/index.ts
 ```
  
-Si todo va bien, verás esto:
+El chequeo de tipos debe terminar sin errores. Si la conexión con MongoDB funciona, el servidor escucha en `http://localhost:3000`:
  
 ```
 Servidor ejecutandose en http://localhost:3000
@@ -82,13 +72,13 @@ Servidor ejecutandose en http://localhost:3000
  
 Para detenerlo, pulsa `Ctrl + C`.
  
-### 5. (Opcional) Prueba la conexión a MongoDB
+### 5. (Opcional) Prueba MongoDB
  
 ```bash
 npx tsx src/test-db.ts
 ```
  
-Este script se conecta a tu base de datos, guarda un documento de prueba, lo vuelve a leer y cierra la conexión. Sirve para comprobar que tu `MONGODB_URI` está bien escrita.
+Este script guarda un documento de prueba en la base de datos, lo consulta y cierra la conexión. Ten en cuenta que el documento creado no se elimina automáticamente.
  
 ---
  
@@ -101,11 +91,13 @@ Todas las rutas empiezan por `http://localhost:3000`.
 | `POST` | `/auth/signup` | Registra un usuario nuevo | Body JSON con `usuario`, `email` y `password` |
 | `POST` | `/auth/login` | Comprueba email y contraseña | Body JSON con `email` y `password` |
 | `GET` | `/auth/profile` | Devuelve los datos del usuario autenticado | Header `Authorization: Bearer TU_TOKEN` |
-| `POST` | `/books` | Crea un libro para el usuario autenticado | Header con el token y body JSON |
-| `GET` | `/books` | Lista los libros del usuario autenticado | Header con el token |
-| `GET` | `/books/:id` | Consulta uno de los libros del usuario | Header con el token |
-| `PUT` | `/books/:id` | Actualiza uno de los libros del usuario | Header con el token y body JSON |
-| `DELETE` | `/books/:id` | Elimina uno de los libros del usuario | Header con el token |
+| `POST` | `/books` | Crea un libro para el usuario autenticado | Token y body JSON |
+| `GET` | `/books` | Lista los libros del usuario autenticado | Token |
+| `GET` | `/books/:id` | Consulta un libro del usuario autenticado | Token |
+| `PUT` | `/books/:id` | Actualiza parcialmente un libro | Token y body JSON |
+| `DELETE` | `/books/:id` | Elimina un libro | Token |
+| `POST` | `/books/import` | Busca un título en Google Books y lo guarda | Token y body JSON con `title` |
+| `GET` | `/books/recommendations` | Recomienda libros según el último libro completado | Token |
  
 **Ejemplo de registro:**
  
@@ -128,16 +120,27 @@ Todas las rutas empiezan por `http://localhost:3000`.
 }
 ```
 
-Los estados permitidos son `pending`, `reading` y `completed`. En la creación y la actualización, Zod valida los datos antes de que lleguen al controlador.
+Los estados permitidos son `pending`, `reading` y `completed`; si no se indica estado, se usa `pending`. En la creación y actualización, Zod valida los datos antes de que lleguen al controlador. La actualización acepta los campos de libro de forma parcial.
+
+**Importar un libro:**
+
+```json
+{
+  "title": "Clean Code"
+}
+```
+
+La recomendación se basa en el libro completado más recientemente. Si no hay ninguno, la API responde con una lista vacía. Si Google Books no devuelve resultados o no está disponible, se buscan libros del mismo género en MongoDB.
 
 **Respuestas posibles:**
  
-- `201`: usuario creado.
-- `200`: login o perfil correctos.
-- `400`: falta algún campo.
-- `401`: email o contraseña incorrectos.
-- `404`: no existe un usuario con ese id.
-Las rutas `/books` y `/auth/profile` requieren el token generado al iniciar sesión. El token debe enviarse en el encabezado `Authorization`:
+- `201`: usuario o libro creado.
+- `200`: operación correcta.
+- `400`: datos inválidos o solicitud incompleta.
+- `401`: token ausente, inválido o credenciales incorrectas.
+- `404`: usuario o libro no encontrado.
+
+Las rutas `/books` y `/auth/profile` requieren el token generado al iniciar sesión. Envíalo en el encabezado `Authorization`:
 
 ```http
 Authorization: Bearer TU_TOKEN
@@ -147,11 +150,9 @@ Authorization: Bearer TU_TOKEN
  
 ## Probarlo con Postman
  
-En la carpeta `postman/` están las peticiones que usé, con un caso de éxito y otro de error para cada endpoint.
+En `postman/collections/BookHub/` están las peticiones para Auth y Books. Configura `baseUrl` como `http://localhost:3000` y la variable `token` después de iniciar sesión. Para el registro, el campo esperado por la API es `usuario`.
  
-1. Abre Postman.
-2. Abre la carpeta del proyecto como workspace local; Postman detecta solo la colección **Auth**.
-3. Con el servidor encendido, lanza primero **signup**, luego **login** y al final **profile**.
+Con el servidor encendido, prueba primero el registro y el inicio de sesión; copia el token devuelto por `/auth/login` en la variable `token` para probar las rutas protegidas. El body de registro debe usar `usuario`, `email` y `password`.
 ---
  
 ## Cómo está organizado
@@ -159,27 +160,19 @@ En la carpeta `postman/` están las peticiones que usé, con un caso de éxito y
 ```
 capacitacion/
 ├── src/
-│   ├── index.ts              # Arranca el servidor y conecta las rutas
+│   ├── index.ts                  # Configura y arranca Express
 │   ├── config/
-│   │   └── db.ts             # Conexión a MongoDB
-│   ├── routes/
-│   │   ├── authRoutes.ts     # Rutas de autenticación
-│   │   └── bookRoutes.ts     # Rutas CRUD de libros
-│   ├── controllers/
-│   │   ├── authController.ts # Lógica de autenticación
-│   │   └── bookController.ts # Lógica de libros
-│   ├── middlewares/
-│   │   ├── authMiddleware.ts # Verifica el token JWT
-│   │   ├── validateSchema.ts # Valida datos con Zod
-│   │   └── errorHandler.ts   # Gestiona errores globales
-│   ├── schemas/
-│   │   └── bookShema.ts      # Esquemas de creación y actualización
-│   ├── models/
-│   │   ├── User.ts           # Forma de un usuario en la base de datos
-│   │   └── Book.ts           # Forma de un libro en la base de datos
-│   └── test-db.ts            # Script de práctica para probar MongoDB
-├── postman/                  # Peticiones de prueba
-├── .gitignore
+│   │   ├── db.ts                 # Conexión a MongoDB
+│   │   └── logger.ts             # Winston: consola y app.log
+│   ├── controllers/              # Lógica de autenticación y libros
+│   ├── middlewares/              # Autenticación, validación, errores y métricas
+│   ├── models/                   # Modelos Mongoose de User y Book
+│   ├── routes/                   # Rutas de Auth y Books
+│   ├── schemas/bookShema.ts      # Validación de libros con Zod
+│   ├── test-books.ts             # Prueba manual de consulta a Google Books
+│   └── test-db.ts                # Prueba manual de conexión a MongoDB
+├── postman/                      # Peticiones y entorno local de BookHub
+├── app.log                       # Archivo de logs generado al ejecutar la API
 ├── package.json
 └── tsconfig.json
 ```
@@ -203,16 +196,8 @@ La idea de separar en carpetas es que cada archivo haga una sola cosa:
 | bcrypt | Cifrar contraseñas |
 | jsonwebtoken | Crear y verificar tokens JWT |
 | Zod | Validar los datos de entrada |
- 
-Más adelante sumaré la integración con Google Books, recomendaciones, logs con Winston y métricas.
- 
----
- 
-## Sobre las ramas
- 
-- `rodrigo` es mi rama de trabajo y de entrega, y la que tiene lo más nuevo.
-- Las ramas `feature/...` son las que usé para cada tarea antes de fusionarlas en `rodrigo`.
-- `master` tiene una versión anterior del proyecto.
+| Winston | Registrar peticiones en consola y `app.log` |
+| Google Books API | Importar y recomendar libros |
 ---
  
 Hecho por **Rodrigo** ([@RODknight22](https://github.com/RODknight22)) mientras aprendo. Si ves algo que se pueda mejorar, me encantará que me lo digas.
