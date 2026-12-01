@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: http://localhost:3000/books/6b05bffe980d207bde86f77d
+url: "{{baseUrl}}/books/{{bookId}}"
 method: DELETE
 body:
   type: json
@@ -8,5 +8,5 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{vault:json_web_token_183l}}"
-order: 5000
+    token: "{{token}}"
+order: 6000

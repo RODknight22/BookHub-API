@@ -1,8 +1,0 @@
-$kind: collection
-variables:
-  - key: bearer_token_09to
-    secret: true
-    disabled: false
-  - key: bearer_token_0ey5
-    secret: true
-    disabled: false

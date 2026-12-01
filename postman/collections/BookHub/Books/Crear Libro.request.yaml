@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: http://localhost:3000/books
+url: "{{baseUrl}}/books"
 method: POST
 body:
   type: json
@@ -10,7 +10,7 @@ body:
 
     \  \"author\": \"Gabriel García Márquez\",\r
 
-    \  \"genero\": \"Fantasia\",\r
+    \  \"genero\": \"Realismo mágico\",\r
 
     \  \"status\": \"pending\"\r
 
@@ -18,5 +18,5 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_06ba}}"
-order: 2000
+    token: "{{token}}"
+order: 3000

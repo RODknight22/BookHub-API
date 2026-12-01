@@ -1,0 +1,8 @@
+{"durationMs":6,"level":"info","message":"HTTP Request","method":"GET","path":"/auth/profile","status":401,"timestamp":"2026-12-01T17:21:01.405Z","userId":"anonymous"}
+{"durationMs":89,"level":"info","message":"HTTP Request","method":"POST","path":"/auth/login","status":401,"timestamp":"2026-12-01T17:21:08.408Z","userId":"anonymous"}
+{"durationMs":94,"level":"info","message":"HTTP Request","method":"POST","path":"/auth/login","status":200,"timestamp":"2026-12-01T17:25:34.522Z","userId":"anonymous"}
+{"durationMs":34,"level":"info","message":"HTTP Request","method":"GET","path":"/auth/profile","status":200,"timestamp":"2026-12-01T17:30:43.880Z","userId":"6aff33cb7ead1c8c95b6613c"}
+{"durationMs":1,"level":"info","message":"HTTP Request","method":"POST","path":"/books/books","status":404,"timestamp":"2026-12-01T17:31:59.130Z","userId":"6aff33cb7ead1c8c95b6613c"}
+{"durationMs":44,"level":"info","message":"HTTP Request","method":"POST","path":"/books","status":201,"timestamp":"2026-12-01T17:32:07.354Z","userId":"6aff33cb7ead1c8c95b6613c"}
+{"durationMs":30,"level":"info","message":"HTTP Request","method":"GET","path":"/books/6b0f0497967dfb2b1f9e2f90","status":200,"timestamp":"2026-12-01T17:34:10.828Z","userId":"6aff33cb7ead1c8c95b6613c"}
+{"durationMs":861,"level":"info","message":"HTTP Request","method":"GET","path":"/books/recommendations","status":200,"timestamp":"2026-12-01T17:35:55.074Z","userId":"6aff33cb7ead1c8c95b6613c"}
