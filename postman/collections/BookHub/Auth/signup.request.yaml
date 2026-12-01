@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/auth/signup"
+method: POST
+headers:
+  bearertoken: 6aff33cb7ead1c8c95b6613c
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"[TU_NOMBRE]\",\r
+
+    \  \"email\": \"{{userEmail}}\",\r
+
+    \  \"password\": \"{{userPassword}}\"\r
+
+    }"
+order: 5000

@@ -1,0 +1,12 @@
+name: BookHub Local
+values:
+  - key: baseUrl
+    value: ''
+  - key: token
+    value: ''
+  - key: bookId
+    value: ''
+  - key: userEmail
+    value: ''
+  - key: userPassword
+    value: ''
